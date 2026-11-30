@@ -46,6 +46,7 @@ class ValidateResource(SyncAPIResource):
     def check(
         self,
         *,
+        confirmation_number: bool | Omit = omit,
         consultation_optional: bool | Omit = omit,
         eori_number: str | Omit = omit,
         match_address: str | Omit = omit,
@@ -82,6 +83,10 @@ class ValidateResource(SyncAPIResource):
         Provide either `vat_number` or `eori_number`, but not both.
 
         Args:
+          confirmation_number: Send `True` to include a `confirmation_number` in this answer, or `False` to
+              leave it out, whatever your account's request defaults say. Leave it out to
+              follow the defaults.
+
           consultation_optional: Send `True` with `requester_vat_number` if you would rather have an answer
               than wait for a consultation number. When VIES cannot answer for the number's
               country and that country has a national register fallback, the answer comes
@@ -135,6 +140,7 @@ class ValidateResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "confirmation_number": confirmation_number,
                         "consultation_optional": consultation_optional,
                         "eori_number": eori_number,
                         "match_address": match_address,
@@ -177,6 +183,7 @@ class AsyncValidateResource(AsyncAPIResource):
     async def check(
         self,
         *,
+        confirmation_number: bool | Omit = omit,
         consultation_optional: bool | Omit = omit,
         eori_number: str | Omit = omit,
         match_address: str | Omit = omit,
@@ -213,6 +220,10 @@ class AsyncValidateResource(AsyncAPIResource):
         Provide either `vat_number` or `eori_number`, but not both.
 
         Args:
+          confirmation_number: Send `True` to include a `confirmation_number` in this answer, or `False` to
+              leave it out, whatever your account's request defaults say. Leave it out to
+              follow the defaults.
+
           consultation_optional: Send `True` with `requester_vat_number` if you would rather have an answer
               than wait for a consultation number. When VIES cannot answer for the number's
               country and that country has a national register fallback, the answer comes
@@ -266,6 +277,7 @@ class AsyncValidateResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "confirmation_number": confirmation_number,
                         "consultation_optional": consultation_optional,
                         "eori_number": eori_number,
                         "match_address": match_address,

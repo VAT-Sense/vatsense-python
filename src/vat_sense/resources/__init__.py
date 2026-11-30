@@ -16,6 +16,14 @@ from .usage import (
     UsageResourceWithStreamingResponse,
     AsyncUsageResourceWithStreamingResponse,
 )
+from .confirmations import (
+    ConfirmationsResource,
+    AsyncConfirmationsResource,
+    ConfirmationsResourceWithRawResponse,
+    AsyncConfirmationsResourceWithRawResponse,
+    ConfirmationsResourceWithStreamingResponse,
+    AsyncConfirmationsResourceWithStreamingResponse,
+)
 from .batches import (
     BatchesResource,
     AsyncBatchesResource,
@@ -108,6 +116,12 @@ __all__ = [
     "AsyncSandboxResourceWithRawResponse",
     "SandboxResourceWithStreamingResponse",
     "AsyncSandboxResourceWithStreamingResponse",
+    "ConfirmationsResource",
+    "AsyncConfirmationsResource",
+    "ConfirmationsResourceWithRawResponse",
+    "AsyncConfirmationsResourceWithRawResponse",
+    "ConfirmationsResourceWithStreamingResponse",
+    "AsyncConfirmationsResourceWithStreamingResponse",
     "BatchesResource",
     "AsyncBatchesResource",
     "BatchesResourceWithRawResponse",

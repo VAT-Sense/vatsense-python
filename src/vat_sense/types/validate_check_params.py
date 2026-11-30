@@ -8,6 +8,12 @@ __all__ = ["ValidateCheckParams"]
 
 
 class ValidateCheckParams(TypedDict, total=False):
+    confirmation_number: bool
+    """
+    `True` to include a `confirmation_number` in this answer, `False` to leave it
+    out, whatever the account's request defaults say.
+    """
+
     consultation_optional: bool
     """
     With `requester_vat_number`: answer from a national register, with no

@@ -198,3 +198,47 @@ def test_webhook_signature_refuses_a_changed_body() -> None:
     header = f"t=1793365200,v1={sign(1793365200, payload)}"
     with pytest.raises(WebhookSignatureError):
         verify_signature(payload.replace("true", "false"), header, secret, now=1793365200)
+
+
+@pytest.mark.respx(base_url=base_url)
+def test_validate_sends_confirmation_number(respx_mock: MockRouter) -> None:
+    route = respx_mock.get("/validate").mock(
+        return_value=httpx.Response(200, json=envelope({"valid": True, "confirmation_number": "VS-TEST-5DBG-PYSH-WD3E"}))
+    )
+    client = VatSense(base_url=base_url, username="user", password="key")
+    client.validate.check(vat_number="DE100000016", confirmation_number=True)
+    assert route.calls.last.request.url.params["confirmation_number"] == "true"
+
+
+@pytest.mark.respx(base_url=base_url)
+async def test_confirmations_retrieve_reads_the_record(respx_mock: MockRouter) -> None:
+    record = {
+        "confirmation_number": "VS-TEST-5DBG-PYSH-WD3E",
+        "issued_at": "2026-12-01T10:15:02.418302Z",
+        "test": True,
+        "kind": "vat",
+        "number": "DE100000016",
+        "valid": True,
+        "consultation_number": None,
+        "source": "vies",
+        "key_version": 1,
+        "format": 2,
+        "digest": "e32b1f3c",
+        "signature": "c4lQ",
+        "intact": True,
+    }
+    route = respx_mock.get("/confirmations/VS-TEST-5DBG-PYSH-WD3E").mock(
+        return_value=httpx.Response(200, json=envelope(record))
+    )
+
+    client = VatSense(base_url=base_url, username="user", password="key")
+    found = client.confirmations.retrieve("VS-TEST-5DBG-PYSH-WD3E").data
+    assert route.called
+    assert found.number == "DE100000016" and found.valid is True and found.intact is True and found.format == 2
+
+    async_client = AsyncVatSense(base_url=base_url, username="user", password="key")
+    found = (await async_client.confirmations.retrieve("VS-TEST-5DBG-PYSH-WD3E")).data
+    assert found.confirmation_number == "VS-TEST-5DBG-PYSH-WD3E"
+
+    with pytest.raises(ValueError):
+        client.confirmations.retrieve("")

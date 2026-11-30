@@ -78,6 +78,18 @@ response = client.validate.check(
 )
 ```
 
+### Confirmation numbers
+
+Answered checks can carry a `confirmation_number`: VAT Sense's signed, dated record of the check. Your account's request defaults decide whether you get one; pass `confirmation_number=True` (or `False`) to choose for one request. Look a record up later, free:
+
+```python
+answer = client.validate.check(vat_number="DE100000016", confirmation_number=True)
+
+record = client.confirmations.retrieve(answer.data.confirmation_number).data
+print(record.valid, record.source_answered_at)
+print(record.intact)  # True while the record still matches its signature
+```
+
 ### Check many numbers at once (batches)
 
 A batch checks a list of VAT numbers, as the dashboard's bulk validator does with a file. Batch calls are free and each number checked counts as one request. With a test key the batch is answered from the test numbers and costs nothing.
@@ -259,6 +271,7 @@ response = client.validate.check(vat_number="GB288305674", timeout=5.0)
 | `client.countries`   | Country data and province lookups                |
 | `client.currency`    | Exchange rates and currency conversion           |
 | `client.batches`     | Check many VAT numbers in one batch              |
+| `client.confirmations` | Look up the record behind a confirmation number |
 | `client.invoice`     | Create and manage VAT-compliant invoices         |
 | `client.usage`       | Check your API usage                             |
 

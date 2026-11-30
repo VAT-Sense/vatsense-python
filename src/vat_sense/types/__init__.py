@@ -10,6 +10,7 @@ from .tax_rate import TaxRate as TaxRate
 from .find_rate import FindRate as FindRate
 from .vat_price import VatPrice as VatPrice
 from .batch_result import BatchResult as BatchResult
+from .confirmation import Confirmation as Confirmation, ConfirmationResponse as ConfirmationResponse
 from .batch_response import (
     BatchResponse as BatchResponse,
     BatchListResponse as BatchListResponse,
