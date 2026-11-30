@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1](https://github.com/VAT-Sense/vatsense-python/compare/v0.8.0...v0.8.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **batches:** read list rows from batches and result rows from results ([#15](https://github.com/VAT-Sense/vatsense-python/issues/15)) ([baf2538](https://github.com/VAT-Sense/vatsense-python/commit/baf2538b1c5d5909906fccdea8f43561b9697905))
+
 ## [0.8.0](https://github.com/VAT-Sense/vatsense-python/compare/v0.7.0...v0.8.0) (2026-11-22)
 
 
