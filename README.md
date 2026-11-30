@@ -97,7 +97,7 @@ while client.batches.retrieve(batch.id).data.status not in ("complete", "paused"
 after = 0
 while True:
     page = client.batches.results(batch.id, after=after, limit=1000).data
-    for row in page.data:
+    for row in page.results:
         print(row.vat_number, row.result, row.company_name)
     if not page.has_more:
         break

@@ -66,7 +66,7 @@ def test_batch_create_with_rows(respx_mock: MockRouter) -> None:
 def test_batch_list_and_actions(respx_mock: MockRouter) -> None:
     listed = respx_mock.get("/batches").mock(
         return_value=httpx.Response(
-            200, json=envelope({"data": [batch], "page": 2, "limit": 10, "total": 11, "has_more": False})
+            200, json=envelope({"object": "list", "batches": [batch], "page": 2, "limit": 10, "total": 11, "has_more": False})
         )
     )
     paths = {
@@ -85,7 +85,7 @@ def test_batch_list_and_actions(respx_mock: MockRouter) -> None:
     client = VatSense(base_url=base_url, username="user", password="key")
     page = client.batches.list(page=2, limit=10)
     assert listed.calls.last.request.url.params["page"] == "2"
-    assert page.data.total == 11 and page.data.data[0].id == batch["id"]
+    assert page.data.total == 11 and page.data.batches[0].id == batch["id"]
 
     client.batches.retrieve(batch["id"])
     client.batches.start(batch["id"], shortfall="overage")
@@ -106,7 +106,8 @@ def test_batch_results_json_and_csv(respx_mock: MockRouter) -> None:
             200,
             json=envelope(
                 {
-                    "data": [{"row": 1, "vat_number": "GB288305674", "result": "valid", "confirmation_number": None}],
+                    "object": "list",
+                    "results": [{"row": 1, "vat_number": "GB288305674", "result": "valid", "confirmation_number": None}],
                     "has_more": True,
                     "next_after": 1,
                 }
@@ -120,7 +121,7 @@ def test_batch_results_json_and_csv(respx_mock: MockRouter) -> None:
     page = client.batches.results(batch["id"], after=0, limit=1)
     assert rows.calls.last.request.url.params["limit"] == "1"
     assert page.data.has_more and page.data.next_after == 1
-    assert page.data.data[0].result == "valid"
+    assert page.data.results[0].result == "valid"
     assert client.batches.results_csv(batch["id"]).startswith("row,vat_number")
 
 
