@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/VAT-Sense/vatsense-python/compare/v0.8.1...v0.9.0) (2026-11-30)
+
+
+### Features
+
+* confirmations lookup and confirmation_number on validate ([#17](https://github.com/VAT-Sense/vatsense-python/issues/17)) ([0c84512](https://github.com/VAT-Sense/vatsense-python/commit/0c84512c0135bc238567158c00458e297e052714))
+
 ## [0.8.1](https://github.com/VAT-Sense/vatsense-python/compare/v0.8.0...v0.8.1) (2026-11-30)
 
 
