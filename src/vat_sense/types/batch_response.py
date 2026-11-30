@@ -26,7 +26,8 @@ class BatchResponse(BaseModel):
 
 
 class BatchListData(BaseModel):
-    data: List[Batch]
+    batches: List[Batch]
+    """The batches on this page, newest first."""
 
     has_more: bool
 
@@ -35,6 +36,9 @@ class BatchListData(BaseModel):
     page: Optional[int] = None
 
     total: Optional[int] = None
+
+    object: Optional[str] = None
+    """Always `list`."""
 
 
 class BatchListResponse(BaseModel):
@@ -46,12 +50,16 @@ class BatchListResponse(BaseModel):
 
 
 class BatchResultsData(BaseModel):
-    data: List[BatchResult]
+    results: List[BatchResult]
+    """The checked rows, in row order."""
 
     has_more: bool
 
     next_after: Optional[int] = None
     """Pass as `after` for the next page while `has_more` is true."""
+
+    object: Optional[str] = None
+    """Always `list`."""
 
 
 class BatchResultsResponse(BaseModel):
