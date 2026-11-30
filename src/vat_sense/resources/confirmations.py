@@ -46,7 +46,9 @@ class ConfirmationsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ConfirmationResponse:
         if not confirmation_number:
-            raise ValueError(f"Expected a non-empty value for `confirmation_number` but received {confirmation_number!r}")
+            raise ValueError(
+                f"Expected a non-empty value for `confirmation_number` but received {confirmation_number!r}"
+            )
         return self._get(
             path_template("/confirmations/{confirmation_number}", confirmation_number=confirmation_number),
             options=make_request_options(
@@ -79,7 +81,9 @@ class AsyncConfirmationsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ConfirmationResponse:
         if not confirmation_number:
-            raise ValueError(f"Expected a non-empty value for `confirmation_number` but received {confirmation_number!r}")
+            raise ValueError(
+                f"Expected a non-empty value for `confirmation_number` but received {confirmation_number!r}"
+            )
         return await self._get(
             path_template("/confirmations/{confirmation_number}", confirmation_number=confirmation_number),
             options=make_request_options(

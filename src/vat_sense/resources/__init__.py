@@ -16,14 +16,6 @@ from .usage import (
     UsageResourceWithStreamingResponse,
     AsyncUsageResourceWithStreamingResponse,
 )
-from .confirmations import (
-    ConfirmationsResource,
-    AsyncConfirmationsResource,
-    ConfirmationsResourceWithRawResponse,
-    AsyncConfirmationsResourceWithRawResponse,
-    ConfirmationsResourceWithStreamingResponse,
-    AsyncConfirmationsResourceWithStreamingResponse,
-)
 from .batches import (
     BatchesResource,
     AsyncBatchesResource,
@@ -71,6 +63,14 @@ from .countries import (
     AsyncCountriesResourceWithRawResponse,
     CountriesResourceWithStreamingResponse,
     AsyncCountriesResourceWithStreamingResponse,
+)
+from .confirmations import (
+    ConfirmationsResource,
+    AsyncConfirmationsResource,
+    ConfirmationsResourceWithRawResponse,
+    AsyncConfirmationsResourceWithRawResponse,
+    ConfirmationsResourceWithStreamingResponse,
+    AsyncConfirmationsResourceWithStreamingResponse,
 )
 
 __all__ = [

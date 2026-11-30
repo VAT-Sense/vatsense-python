@@ -41,11 +41,11 @@ if TYPE_CHECKING:
     from .resources.rates import RatesResource, AsyncRatesResource
     from .resources.usage import UsageResource, AsyncUsageResource
     from .resources.batches import BatchesResource, AsyncBatchesResource
-    from .resources.confirmations import ConfirmationsResource, AsyncConfirmationsResource
     from .resources.sandbox import SandboxResource, AsyncSandboxResource
     from .resources.currency import CurrencyResource, AsyncCurrencyResource
     from .resources.validate import ValidateResource, AsyncValidateResource
     from .resources.countries import CountriesResource, AsyncCountriesResource
+    from .resources.confirmations import ConfirmationsResource, AsyncConfirmationsResource
     from .resources.invoice.invoice import InvoiceResource, AsyncInvoiceResource
 
 __all__ = [
