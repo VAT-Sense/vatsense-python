@@ -37,7 +37,7 @@ from ._base_client import (
 )
 
 if TYPE_CHECKING:
-    from .resources import rates, usage, batches, invoice, sandbox, currency, validate, countries
+    from .resources import rates, usage, batches, invoice, sandbox, currency, validate, countries, confirmations
     from .resources.rates import RatesResource, AsyncRatesResource
     from .resources.usage import UsageResource, AsyncUsageResource
     from .resources.batches import BatchesResource, AsyncBatchesResource
@@ -45,6 +45,7 @@ if TYPE_CHECKING:
     from .resources.currency import CurrencyResource, AsyncCurrencyResource
     from .resources.validate import ValidateResource, AsyncValidateResource
     from .resources.countries import CountriesResource, AsyncCountriesResource
+    from .resources.confirmations import ConfirmationsResource, AsyncConfirmationsResource
     from .resources.invoice.invoice import InvoiceResource, AsyncInvoiceResource
 
 __all__ = [
@@ -190,6 +191,13 @@ class VatSense(SyncAPIClient):
         from .resources.batches import BatchesResource
 
         return BatchesResource(self)
+
+    @cached_property
+    def confirmations(self) -> ConfirmationsResource:
+        """Confirmation numbers: the signed record behind each answered check"""
+        from .resources.confirmations import ConfirmationsResource
+
+        return ConfirmationsResource(self)
 
     @cached_property
     def with_raw_response(self) -> VatSenseWithRawResponse:
@@ -447,6 +455,13 @@ class AsyncVatSense(AsyncAPIClient):
         return AsyncBatchesResource(self)
 
     @cached_property
+    def confirmations(self) -> AsyncConfirmationsResource:
+        """Confirmation numbers: the signed record behind each answered check"""
+        from .resources.confirmations import AsyncConfirmationsResource
+
+        return AsyncConfirmationsResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncVatSenseWithRawResponse:
         return AsyncVatSenseWithRawResponse(self)
 
@@ -631,6 +646,13 @@ class VatSenseWithRawResponse:
 
         return BatchesResourceWithRawResponse(self._client.batches)
 
+    @cached_property
+    def confirmations(self) -> confirmations.ConfirmationsResourceWithRawResponse:
+        """Confirmation numbers: the signed record behind each answered check"""
+        from .resources.confirmations import ConfirmationsResourceWithRawResponse
+
+        return ConfirmationsResourceWithRawResponse(self._client.confirmations)
+
 
 class AsyncVatSenseWithRawResponse:
     _client: AsyncVatSense
@@ -693,6 +715,13 @@ class AsyncVatSenseWithRawResponse:
         from .resources.batches import AsyncBatchesResourceWithRawResponse
 
         return AsyncBatchesResourceWithRawResponse(self._client.batches)
+
+    @cached_property
+    def confirmations(self) -> confirmations.AsyncConfirmationsResourceWithRawResponse:
+        """Confirmation numbers: the signed record behind each answered check"""
+        from .resources.confirmations import AsyncConfirmationsResourceWithRawResponse
+
+        return AsyncConfirmationsResourceWithRawResponse(self._client.confirmations)
 
 
 class VatSenseWithStreamedResponse:
@@ -757,6 +786,13 @@ class VatSenseWithStreamedResponse:
 
         return BatchesResourceWithStreamingResponse(self._client.batches)
 
+    @cached_property
+    def confirmations(self) -> confirmations.ConfirmationsResourceWithStreamingResponse:
+        """Confirmation numbers: the signed record behind each answered check"""
+        from .resources.confirmations import ConfirmationsResourceWithStreamingResponse
+
+        return ConfirmationsResourceWithStreamingResponse(self._client.confirmations)
+
 
 class AsyncVatSenseWithStreamedResponse:
     _client: AsyncVatSense
@@ -819,6 +855,13 @@ class AsyncVatSenseWithStreamedResponse:
         from .resources.batches import AsyncBatchesResourceWithStreamingResponse
 
         return AsyncBatchesResourceWithStreamingResponse(self._client.batches)
+
+    @cached_property
+    def confirmations(self) -> confirmations.AsyncConfirmationsResourceWithStreamingResponse:
+        """Confirmation numbers: the signed record behind each answered check"""
+        from .resources.confirmations import AsyncConfirmationsResourceWithStreamingResponse
+
+        return AsyncConfirmationsResourceWithStreamingResponse(self._client.confirmations)
 
 
 Client = VatSense

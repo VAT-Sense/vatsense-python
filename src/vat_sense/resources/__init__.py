@@ -64,6 +64,14 @@ from .countries import (
     CountriesResourceWithStreamingResponse,
     AsyncCountriesResourceWithStreamingResponse,
 )
+from .confirmations import (
+    ConfirmationsResource,
+    AsyncConfirmationsResource,
+    ConfirmationsResourceWithRawResponse,
+    AsyncConfirmationsResourceWithRawResponse,
+    ConfirmationsResourceWithStreamingResponse,
+    AsyncConfirmationsResourceWithStreamingResponse,
+)
 
 __all__ = [
     "RatesResource",
@@ -108,6 +116,12 @@ __all__ = [
     "AsyncSandboxResourceWithRawResponse",
     "SandboxResourceWithStreamingResponse",
     "AsyncSandboxResourceWithStreamingResponse",
+    "ConfirmationsResource",
+    "AsyncConfirmationsResource",
+    "ConfirmationsResourceWithRawResponse",
+    "AsyncConfirmationsResourceWithRawResponse",
+    "ConfirmationsResourceWithStreamingResponse",
+    "AsyncConfirmationsResourceWithStreamingResponse",
     "BatchesResource",
     "AsyncBatchesResource",
     "BatchesResourceWithRawResponse",
